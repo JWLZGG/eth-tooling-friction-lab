@@ -1,0 +1,143 @@
+{
+  "_format": "hh3-artifact-1",
+  "contractName": "FrictionCounter",
+  "sourceName": "contracts/FrictionCounter.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "initialNumber",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        }
+      ],
+      "name": "NotOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "current",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "max",
+          "type": "uint256"
+        }
+      ],
+      "name": "OverMax",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newNumber",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        }
+      ],
+      "name": "Incremented",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnerChanged",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "increment",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "max",
+          "type": "uint256"
+        }
+      ],
+      "name": "incrementIfUnder",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "number",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "setOwner",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b50604051610329380380610329833981016040819052602b916043565b600180546001600160a01b031916331790555f556059565b5f602082840312156052575f5ffd5b5051919050565b6102c3806100665f395ff3fe608060405234801561000f575f5ffd5b5060043610610055575f3560e01c806313af4035146100595780638381f58a1461006e57806386a17c41146100895780638da5cb5b1461009c578063d09de08a146100c7575b5f5ffd5b61006c610067366004610224565b6100cf565b005b6100765f5481565b6040519081526020015b60405180910390f35b61006c610097366004610251565b610156565b6001546100af906001600160a01b031681565b6040516001600160a01b039091168152602001610080565b61006c6101d2565b6001546001600160a01b031633146101015760405163245aecd360e01b81523360048201526024015b60405180910390fd5b600180546001600160a01b0319166001600160a01b0383169081179091556040519081527fa2ea9883a321a3e97b8266c2b078bfeec6d50c711ed71f874a90d500ae2eaf36906020015b60405180910390a150565b805f541115610185575f54604051635b342fc560e01b81526004810191909152602481018290526044016100f8565b60015f5f8282546101969190610268565b90915550505f54604080519182523360208301527f6312957b833157dbcce860c9538737febb9491fde39563488a9c296f930376ed910161014b565b60015f5f8282546101e39190610268565b90915550505f54604080519182523360208301527f6312957b833157dbcce860c9538737febb9491fde39563488a9c296f930376ed910160405180910390a1565b5f60208284031215610234575f5ffd5b81356001600160a01b038116811461024a575f5ffd5b9392505050565b5f60208284031215610261575f5ffd5b5035919050565b8082018082111561028757634e487b7160e01b5f52601160045260245ffd5b9291505056fea2646970667358221220e19063051c68ff19ac59b1ee03c1ef13cb756b2558ad6b6c5d53f60dac56230964736f6c634300081c0033",
+  "deployedBytecode": "0x608060405234801561000f575f5ffd5b5060043610610055575f3560e01c806313af4035146100595780638381f58a1461006e57806386a17c41146100895780638da5cb5b1461009c578063d09de08a146100c7575b5f5ffd5b61006c610067366004610224565b6100cf565b005b6100765f5481565b6040519081526020015b60405180910390f35b61006c610097366004610251565b610156565b6001546100af906001600160a01b031681565b6040516001600160a01b039091168152602001610080565b61006c6101d2565b6001546001600160a01b031633146101015760405163245aecd360e01b81523360048201526024015b60405180910390fd5b600180546001600160a01b0319166001600160a01b0383169081179091556040519081527fa2ea9883a321a3e97b8266c2b078bfeec6d50c711ed71f874a90d500ae2eaf36906020015b60405180910390a150565b805f541115610185575f54604051635b342fc560e01b81526004810191909152602481018290526044016100f8565b60015f5f8282546101969190610268565b90915550505f54604080519182523360208301527f6312957b833157dbcce860c9538737febb9491fde39563488a9c296f930376ed910161014b565b60015f5f8282546101e39190610268565b90915550505f54604080519182523360208301527f6312957b833157dbcce860c9538737febb9491fde39563488a9c296f930376ed910160405180910390a1565b5f60208284031215610234575f5ffd5b81356001600160a01b038116811461024a575f5ffd5b9392505050565b5f60208284031215610261575f5ffd5b5035919050565b8082018082111561028757634e487b7160e01b5f52601160045260245ffd5b9291505056fea2646970667358221220e19063051c68ff19ac59b1ee03c1ef13cb756b2558ad6b6c5d53f60dac56230964736f6c634300081c0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "inputSourceName": "project/contracts/FrictionCounter.sol",
+  "buildInfoId": "solc-0_8_28-3711fd34310fa13032f6a54c9d597bcb78b3de51"
+}

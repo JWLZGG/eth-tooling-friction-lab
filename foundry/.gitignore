@@ -1,0 +1,6 @@
+node_modules
+.DS_Store
+hardhat/cache
+hardhat/artifacts
+clients/viem/node_modules
+hardhat/node_modules

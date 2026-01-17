@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-3711fd34310fa13032f6a54c9d597bcb78b3de51",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/FrictionCounter.sol": "project/contracts/FrictionCounter.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/FrictionCounter.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/// @title FrictionCounter\n/// @notice Deliberately simple contract with custom errors + events for tooling DX probing.\ncontract FrictionCounter {\n    uint256 public number;\n    address public owner;\n\n    error NotOwner(address caller);\n    error OverMax(uint256 current, uint256 max);\n\n    event Incremented(uint256 newNumber, address caller);\n    event OwnerChanged(address newOwner);\n\n    constructor(uint256 initialNumber) {\n        owner = msg.sender;\n        number = initialNumber;\n    }\n\n    modifier onlyOwner() {\n        if (msg.sender != owner) revert NotOwner(msg.sender);\n        _;\n    }\n\n    function increment() external {\n        number += 1;\n        emit Incremented(number, msg.sender);\n    }\n\n    function incrementIfUnder(uint256 max) external {\n        // Designed to produce a clean custom error for decoding across tools.\n        if (number > max) revert OverMax(number, max);\n        number += 1;\n        emit Incremented(number, msg.sender);\n    }\n\n    function setOwner(address newOwner) external onlyOwner {\n        owner = newOwner;\n        emit OwnerChanged(newOwner);\n    }\n}\n"
+      }
+    }
+  }
+}

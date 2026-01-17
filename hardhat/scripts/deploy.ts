@@ -1,24 +1,17 @@
-import hre from "hardhat";
+import { network } from "hardhat";
 
 async function main() {
-  // Hardhat toolbox viem exposes a viem client via hre.viem
-  const publicClient = await hre.viem.getPublicClient();
-  const walletClient = await hre.viem.getWalletClient();
+  const { viem, networkName } = await network.connect();
 
-  const artifact = await hre.artifacts.readArtifact("FrictionCounter");
+  console.log(`Deploying FrictionCounter to ${networkName}...`);
 
-  const hash = await walletClient.deployContract({
-    abi: artifact.abi,
-    bytecode: artifact.bytecode as `0x${string}`,
-    args: [0n],
-  });
+  // If your FrictionCounter constructor takes an initial value (e.g. uint256 initialNumber)
+  const frictionCounter = await viem.deployContract("FrictionCounter", [0n]);
 
-  const receipt = await publicClient.waitForTransactionReceipt({ hash });
-
-  console.log("FrictionCounter deployed to:", receipt.contractAddress);
+  console.log("FrictionCounter deployed to:", frictionCounter.address);
 }
 
 main().catch((err) => {
   console.error(err);
-  process.exitCode = 1;
+  process.exit(1);
 });

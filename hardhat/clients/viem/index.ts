@@ -76,35 +76,35 @@ async function main() {
       args: [0n],
     });
     await publicClient.waitForTransactionReceipt({ hash: badHash });
-  } catch (err: any) {
-    console.log("\n✅ Expected revert caught.");
-    console.log("Short message:", err?.shortMessage ?? err?.message);
+ } catch (err: any) {
 
-    // viem typically attaches decoded error info here when ABI includes the custom error:
-    const name = err?.data?.errorName;
-    const args = err?.data?.args;
+  console.log("\n✅ Expected revert caught.");
+  console.log("Short message:", err?.shortMessage ?? err?.message);
 
-    if (name) {
-      console.log("Decoded custom error:", name);
-      console.log("Decoded args:", args);
-    } else {
-      console.log("No decoded custom error fields found (still useful):", err);
-    }
+  const name =
+    err?.data?.errorName ??
+    err.cause.data.errorName;
+
+  const args =
+    err?.data?.args ??
+    err.cause.data.args;
+
+  if (name) {
+    const [current, max] = args ?? [];
+    console.log("Decoded custom error:", name);
+    console.log("current:", current?.toString?.() ?? current);
+    console.log("max:", max?.toString?.() ?? max);
+  } else {
+    console.log(
+      "No decoded custom error fields found. Available keys:",
+      Object.keys(err ?? {})
+    );
   }
+}
 
-
-   publicClient.watchEvent({
-    address: CONTRACT_ADDRESS,
-    abi,
-    eventName: "Incremented",
-    onLogs(logs) {
-      for (const log of logs) console.log("Event:", log.args);
-    },
-  });
-
-  // give the watcher a moment
-  setTimeout(() => process.exit(0), 5000);
+}
 
 
 
-main().catch(console.error);
+
+
